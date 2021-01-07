@@ -36,7 +36,7 @@ In this tutorial, we will accomplish this goal through the following five levels
 
 In this level, we will build a basic version with all the components deployed on one single server. The web application is developed with PHP, using Apache as the web server, with MySQL as the database to store user upload information. You do not need to write any code, because I have a set of demo code prepared for you. You just need to launch an EC2 instance, carry out some basic configurations, then deploy the demo code.
 
-Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instance with an Ubuntu 18.04 AMI. Make sure that you allocate a public IP to your EC2 instance. In your security group settings, open port 80 for HTTP and port 22 for SSH access. After the instance becomes “running” and passes health checks, SSH into your EC2 instance to setup software dependencies and download the demo code from Github to the default web server folder:
+Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instance with an Ubuntu 18.04 (or Ubuntu 20.04) AMI. Make sure that you allocate a public IP to your EC2 instance. In your security group settings, open port 80 for HTTP and port 22 for SSH access. After the instance becomes “running” and passes health checks, SSH into your EC2 instance to setup software dependencies and download the demo code from Github to the default web server folder:
 
 First of all we install the MySQL database server:
 
@@ -89,7 +89,7 @@ In the code you clone from Github, we have pre-populated some demo data as examp
 
 ~~~~
 $ cd /var/www/html/web-demo
-$ mysql -u username -p web_demo < web_demo.sql
+$ mysql -u user.name -p web_demo < web_demo.sql
 ~~~~
 
 Use a text editor to open config.php, then change the username and password in config.php, matching the username and password you used in the above-mentioned "CREATE USER" statement. 
@@ -98,8 +98,8 @@ Use a text editor to open config.php, then change the username and password in c
 // Database connection parameters
 $db_hostname = "localhost";
 $db_database = "web_demo";
-$db_username = "username";
-$db_password = "password";
+$db_username = "user.name";
+$db_password = "pass.word";
 ~~~~
 
 In your browser, browse to http://public-ip-address-of-your-ec2-instance/web-demo/index.php. You should see that our application is now working. You can login with your name, then upload some photos for testing. (You might have noticed that this demo application does not ask you for a password. This is because we would like to make things as simple as possible. Handling user password is a very complicate issue, which is beyond the scope of this entry level tutorial.) 
@@ -118,7 +118,7 @@ In this level, we will expand the basic version we have in LEVEL 0 and deploy it
 
 Go to the EFS Console and create an EFS file system. 
 
-Terminate the previous EC2 instance because we no longer need it. Launch a new EC2 instance with the Ubuntu 18.04 operating system. SSH into the EC2 instance to install the following software and mount the EFS file system:
+Terminate the previous EC2 instance because we no longer need it. Launch a new EC2 instance with the Ubuntu 18.04 (or Ubuntu 20.04) operating system. SSH into the EC2 instance to install the following software and mount the EFS file system:
 
 ~~~~
 $ sudo apt-get update
