@@ -75,7 +75,7 @@ Change the ownership of folder “uploads” to “www-data” so that Apache ca
 $ sudo chown -R www-data:www-data uploads
 ~~~~
 
-Then we create a MySQL database and a MySQL user for our demo. Here we use “web_demo” as the database name, and “user.name” as the MySQL username and "pass.word" as the password. ** You should never do this. Please use your own username and password. **
+Then we create a MySQL database and a MySQL user for our demo. Here we use “web_demo” as the database name, and “user.name” as the MySQL username and "pass.word" as the password. **You should never do this. Please use your own username and password.**
 
 ~~~~
 $ sudo mysql
