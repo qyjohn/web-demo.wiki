@@ -167,13 +167,13 @@ $ sudo ln -s /efs/web-demo web-demo
 
 Launch an RDS instance running MySQL. When launching the RDS instance, create a default database named “web_demo”. When the RDS instance becomes available. Please make sure that the security group being used on the RDS instance allows inbound connection from your EC2 instance. Then, connect to the RDS instance and create a user for your application. This time, when granting privileges, you need to grant external access for the user.
 
-Use the MySQL client to connect to the RDS instance. You specify a password when you create the RDS instance. If you do not specify a username when creating the RDS MySQL instance, then the default username is **admin**.
+Use the MySQL client to connect to the RDS instance. You specify a password when you create the RDS instance. If you do not specify a username when creating the RDS MySQL instance, then the default username is **admin**. Again, in the CREATE USER step, you need to create your own username and password, instead of directly using what is provided in this tutorial. 
 
 ~~~~
 $ mysql -h [endpoint-of-rds-instance] -u admin -p
 mysql> CREATE DATABASE web_demo;
-mysql> CREATE USER 'username'@'%' IDENTIFIED BY 'password';
-mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'username'@'%';
+mysql> CREATE USER 'user.name'@'%' IDENTIFIED BY 'pass.word';
+mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'user.name'@'%';
 mysql> quit
 ~~~~
 
