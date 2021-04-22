@@ -85,7 +85,7 @@ mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'user.name'@'localhost';
 mysql> quit
 ~~~~
 
-In the code you clone from Github, we have pre-populated some demo data as examples. We use the following command to import the demo data in web_demo.sql to the web_demo database:
+In the code you clone from Github, we have pre-populated some demo data as examples. We use the following command to import the demo data in web_demo.sql to the web_demo database. **You need to replace user.name with the username you specified in the previous step. When prompted for a password, use the password you specified in the previous step.**
 
 ~~~~
 $ cd /var/www/html/web-demo
