@@ -38,6 +38,8 @@ In this level, we will build a basic version with all the components deployed on
 
 Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instance with an Ubuntu 18.04 (or Ubuntu 20.04) AMI. Make sure that you allocate a public IP to your EC2 instance. In your security group settings, open port 80 for HTTP and port 22 for SSH access. After the instance becomes “running” and passes health checks, SSH into your EC2 instance to setup software dependencies and download the demo code from Github to the default web server folder:
 
+The default username for Ubuntu AMI's is **ubuntu**, not **ec2-user**.
+
 First of all we install the MySQL database server:
 
 ~~~~
