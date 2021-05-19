@@ -324,7 +324,7 @@ It is very important that your S3 bucket does not "Block new public ACLs and upl
 $s3_region  = "us-east-2";
 $s3_bucket  = "bucket_name";
 $s3_prefix  = "uploads";
-$s3_baseurl = "https://bucket_name.s3-region-name.amazonaws.com";
+$s3_baseurl = "https://bucket_name.s3-region-name.amazonaws.com/";
 ~~~~
 
 In order for this new setting to work, we need to attach an IAM Role to both EC2 instances. In the IAM Console, create an EC2 Role in the IAM Console, which allows full access to S3 (IAM Console -> Role -> Create Role -> AWS Service -> EC2 -> EC2 -> Amazon S3 Full Access). In the EC2 Console, attach the newly created role to both EC2 instances one by one (Instance -> Actions -> Instance Settings -> Attach/Replace IAM Role).
