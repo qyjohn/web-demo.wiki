@@ -118,7 +118,7 @@ In this level, we will expand the basic version we have in LEVEL 0 and deploy it
 
 **STEP 1 - Preparing the EFS File System**
 
-Go to the EFS Console and create an EFS file system. 
+Go to the EFS Console and create an EFS file system. The EFS file system needs to be in the same VPC and subnet(s) as your EC2 instances. 
 
 Terminate the previous EC2 instance because we no longer need it. Launch a new EC2 instance with the Ubuntu 18.04 (or Ubuntu 20.04) operating system. SSH into the EC2 instance to install the following software and mount the EFS file system:
 
@@ -167,7 +167,7 @@ $ sudo ln -s /efs/web-demo web-demo
 
 **STEP 3 - Launch an RDS Instance**
 
-Launch an RDS instance running MySQL. When launching the RDS instance, create a default database named “web_demo”. When the RDS instance becomes available. Please make sure that the security group being used on the RDS instance allows inbound connection from your EC2 instance. Then, connect to the RDS instance and create a user for your application. This time, when granting privileges, you need to grant external access for the user.
+Launch an RDS instance running MySQL. The RDS instance needs to be in the same VPC as your EC2 instances. When launching the RDS instance, create a default database named “web_demo”. When the RDS instance becomes available. Please make sure that the security group being used on the RDS instance allows inbound connection from your EC2 instance. Then, connect to the RDS instance and create a user for your application. This time, when granting privileges, you need to grant external access for the user.
 
 Use the MySQL client to connect to the RDS instance. You specify a password when you create the RDS instance. If you do not specify a username when creating the RDS MySQL instance, then the default username is **admin**. Again, in the CREATE USER step, you need to create your own username and password, instead of directly using what is provided in this tutorial. 
 
@@ -194,7 +194,7 @@ We use the ElastiCache service for session sharing between multiple web servers.
 
 **(Option 1) Using php-memcached**
 
-In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
+In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
 On the web server, install the php-memcached module:
 
@@ -217,7 +217,7 @@ $ sudo service apache2 restart
 
 **(Optpion 2) Using php-memcache**
 
-In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
+In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
 On the web server, install the php-memcache module:
 
@@ -275,7 +275,7 @@ This solution was tested on Ubuntu 18.04 with PHP 7.2.
 
 **(Option 3) Using php-redis**
 
-In the ElastiCache console, launch an ElastiCache cluster with Redis with the "Cluster Mode enabled" option and obtain the configuration endpoint information. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
+In the ElastiCache console, launch an ElastiCache cluster with Redis with the "Cluster Mode enabled" option and obtain the configuration endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
 If you have not yet installed the php-redis module, you need to install it to make things work.
 
