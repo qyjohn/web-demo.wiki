@@ -48,7 +48,7 @@ $ sudo apt-get install mysql-server
 $ sudo mysql_secure_installation
 ~~~~
 
-If you are running Ubuntu 22.04 you might encounter the following error. A solution for this issue is provided [here](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04).
+If you are running Ubuntu 22.04 you might encounter the following error when running **mysql_secure_installation**. A solution for this issue is provided [here](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04).
 
 ~~~~
 Output
@@ -94,6 +94,12 @@ mysql> CREATE DATABASE web_demo;
 mysql> CREATE USER 'user.name'@'localhost' IDENTIFIED BY 'pass.word';
 mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'user.name'@'localhost';
 mysql> quit
+~~~~
+
+If you are on Ubuntu 22.04 and you have used the above-mentioned workaround to deal with the issue with **mysql_secure_installation**, you will need to use provide the root password for the **mysql** command:
+
+~~~~
+$ sudo mysql -p
 ~~~~
 
 In the code you clone from Github, we have pre-populated some demo data as examples. We use the following command to import the demo data in web_demo.sql to the web_demo database. **You need to replace user.name with the username you specified in the previous step. When prompted for a password, use the password you specified in the previous step.**
