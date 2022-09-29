@@ -48,6 +48,15 @@ $ sudo apt-get install mysql-server
 $ sudo mysql_secure_installation
 ~~~~
 
+If you are running Ubuntu 22.04 you might encounter the following error. A solution for this issue is provided [here](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04).
+
+~~~~
+Output
+ ... Failed! Error: SET PASSWORD has no significance for user 'root'@'localhost' as the authentication method used doesn't store authentication data in the MySQL server. Please consider using ALTER USER instead if you want to change authentication parameters.
+
+New password:
+~~~~
+
 Then we install Apache and PHP:
 
 ~~~~
