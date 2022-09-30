@@ -60,7 +60,8 @@ New password:
 Then we install Apache and PHP:
 
 ~~~~
-$ sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-xml php-memcached awscli
+$ sudo apt-get install awscli apache2 
+$ sudo apt-get install php libapache2-mod-php php-mysql php-curl php-xml php-memcached php-mbstring
 ~~~~
 
 You might need to restart your Apache web server:
@@ -165,7 +166,8 @@ $ sudo mount /efs
 Run the following commands to install Apache and PHP. Notice that we are not installing the MySQL server this time. 
 
 ~~~~
-$ sudo apt-get install apache2 php mysql-client libapache2-mod-php php-mysql php-curl php-xml awscli
+$ sudo apt-get install apache2 awscli
+$ sudo apt-get install php mysql-client libapache2-mod-php php-mysql php-curl php-xml php-mbstring
 $ sudo service apache2 restart
 ~~~~
 
