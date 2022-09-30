@@ -333,9 +333,7 @@ Using a shared file system is probably OK for web applications with reasonably l
 
 From one of the EC2 instance, edit config.php and make some minor changes. It does not matter from which EC2 instance you make the changes, because the source files are stored on EFS. The changes will be reflected on both EC2 instances. 
 
-In the following configuration, $s3_bucket is the name of the S3 bucket for share storage, and $s3_baseurl is the URL pointing to the S3 endpoint in the region hosting your S3 bucket. You can find the S3 endpoint from http://docs.aws.amazon.com/general/latest/gr/rande.html. you can also identify this end point in the S3 Console by viewing the properties of an S3 object in the S3 bucket.
-
-It is very important that your S3 bucket does not "Block new public ACLs and uploading public objects". You can view the configurations of your S3 bucket in the S3 console under "Permissions -> Public Access Settings".
+In the following configuration, **$s3_bucket** is the name of the S3 bucket for share storage, and **$s3_baseurl** is the URL pointing to the S3 endpoint in the region hosting your S3 bucket. You can find the S3 endpoint from [AWS Service Endpoints](http://docs.aws.amazon.com/general/latest/gr/rande.html). you can also identify this end point in the S3 Console by viewing the properties of an S3 object in the S3 bucket.
 
 ~~~~
 $s3_region  = "us-east-2";
