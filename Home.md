@@ -96,7 +96,7 @@ mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'user.name'@'localhost';
 mysql> quit
 ~~~~
 
-If you are on Ubuntu 22.04 and you have used the above-mentioned workaround to deal with the issue with **mysql_secure_installation**, you will need to use provide the root password for the **mysql** command:
+If you are on Ubuntu 22.04 and you have used the above-mentioned workaround to deal with the issue with **mysql_secure_installation**, you will need to use provide the root password for the **mysql** command otherwise the login will fail:
 
 ~~~~
 $ sudo mysql -p
