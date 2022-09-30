@@ -491,7 +491,11 @@ Also pay attention to this code when doing image uploads. We deleted the cache a
 
 ![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png)
 
-In this level, we create a CloudFront distribution with your S3 bucket as the origin. This way your static content is served to your end users from the nearest edge locations. In your code, you only need to make the following tiny changes.
+In this level, we create a CloudFront distribution with your S3 bucket as the origin. This way your static content is served to your end users from the nearest edge locations. 
+
+When creating the CloudFront distribution, select the S3 bucket containing your uploads and select "Origin access control settings (recommended)". Here you need to create a control setting with the default signing behavior (sign requests). After creating the distribution, update S3 bucket policy with the policy statement given to you by CloudFront.
+
+In your code, you only need to make the following tiny changes.
 
 ~~~~
 $enable_cf  = true;
