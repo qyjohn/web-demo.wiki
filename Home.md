@@ -414,7 +414,7 @@ else if ($enable_cache && ($cache_type == "redis"))
 }
 ~~~~
 
-The cache servers are defined in config.php, as below. Make sure that you modify the following code to use your own cache servers.
+The cache servers are defined in config.php, as below. Make sure that you modify the following code to use your own cache servers. For MemCached, you need to comment out the extra nodes from the code if you have only 1 node.
 
 ~~~~
 function open_memcache_connection()
