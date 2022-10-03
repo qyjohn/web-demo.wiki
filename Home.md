@@ -211,7 +211,7 @@ We use the ElastiCache service for session sharing between multiple web servers.
 
 **(Option 1) Using php-memcached**
 
-In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
+In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single **micro/small/medium** node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
 On the web server, install the php-memcached module:
 
