@@ -1,4 +1,4 @@
-This is an entry level tutorial for engineers who wish to build a scalable web application but do not know how to get started. The demo application takes advantage of the various services offered by AWS such as Elastic Computer Cloud (EC2), Elastic Load Balancer (ELB), Relational Database Service (RDS), ElastiCache, Simple Storage Service (S3), Identity and Access Management (IAM), as well as CloudWatch and AutoScaling. By using AWS we are making things easier so that an engineer with a little experience with Linux can easily finish this tutorual in a couple of hours. If you are building a scalable web application on your own infrastructure or on another public cloud, the theory should be the same but the actual implementation might be somewhat different.
+This is an entry level tutorial for engineers who wish to build a scalable web application but do not know how to get started. The demo application takes advantage of the various services offered by AWS such as Elastic Computer Cloud (EC2), Elastic Load Balancer (ELB), Relational Database Service (RDS), ElastiCache, Simple Storage Service (S3), Identity and Access Management (IAM), as well as CloudWatch and AutoScaling. By using AWS we are making things easier so that an engineer with a little experience with Linux can easily finish this tutorial in a couple of hours. If you are building a scalable web application on your own infrastructure or on another public cloud, the theory should be the same but the actual implementation might be somewhat different.
 
 Please note that  the code provided here is for demo only and is not intended for production usage.
 
@@ -36,7 +36,7 @@ In this tutorial, we will accomplish this goal through the following five levels
 
 In this level, we will build a basic version with all the components deployed on one single server. The web application is developed with PHP, using Apache as the web server, with MySQL as the database to store user upload information. You do not need to write any code, because I have a set of demo code prepared for you. You just need to launch an EC2 instance, carry out some basic configurations, then deploy the demo code.
 
-Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instance with an Ubuntu 18.04 (or Ubuntu 20.04) AMI. Make sure that you allocate a public IP to your EC2 instance. In your security group settings, open port 80 for HTTP and port 22 for SSH access. After the instance becomes “running” and passes health checks, SSH into your EC2 instance to setup software dependencies and download the demo code from Github to the default web server folder:
+Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instance with an Ubuntu 18.04 / 20.04 / 22.04 AMI. Make sure that you allocate a public IP to your EC2 instance. In your security group settings, open port 80 for HTTP and port 22 for SSH access. After the instance becomes “running” and passes health checks, SSH into your EC2 instance to setup software dependencies and download the demo code from Github to the default web server folder:
 
 The default username for Ubuntu AMI's is **ubuntu**, not **ec2-user**.
 
@@ -130,13 +130,13 @@ Now you are able to get your website working, please upload some more pictures f
 
 ![LEVEL 1](http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png)
 
-In this level, we will expand the basic version we have in LEVEL 0 and deploy it to multiple servers. We will do this using two different approaches, the hard approach uses a self-managed NFS server, while the easy approach uses the managed EFS service. 
+In this level, we will expand the basic version we have in LEVEL 0 and deploy it to multiple servers. To make things easy, we use EFS (which is a managed NFS service) as the shared filesystem for the web server nodes. 
 
 **STEP 1 - Preparing the EFS File System**
 
 Go to the EFS Console and create an EFS file system. The EFS file system needs to be in the same VPC and subnet(s) as your EC2 instances. 
 
-Terminate the previous EC2 instance because we no longer need it. Launch a new EC2 instance with the Ubuntu 18.04 (or Ubuntu 20.04) operating system. SSH into the EC2 instance to install the following software and mount the EFS file system:
+Terminate the previous EC2 instance because we no longer need it. Launch a new EC2 instance with the Ubuntu 18.04 / 20.04 / 22.04 operating system. SSH into the EC2 instance to install the following software and mount the EFS file system:
 
 ~~~~
 $ sudo apt-get update
