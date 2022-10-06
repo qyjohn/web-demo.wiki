@@ -510,7 +510,7 @@ Reload the web page in your browser to observe the behavior. Are you able to use
 
 In this level, we will look into how we can perform real-time log analysis for your web application. This is achieve using the Kinesis data stream and Kinesis Analytics application. 
 
-First of all, we need to create two Kinesis data streams (using the Kinesis web console) in the us-east-1 region: web-access-log (1 shard is sufficient for our demo).
+First of all, we need to create a Kinesis data stream (using the Kinesis web console) in the us-east-1 region. Here we assume that the name of the Kinesis data stream is **web-access-log** and 1 shard is sufficient for our demo.
 
 SSH into your EC2 instance, configure your Apache to log in JSON format. This will make it easier for Kinesis Analytics to work with your logs. Edit /etc/apache2/apache2.conf, find the area with LogFormat, and add the following new log format to it. For more information on custom log format for Apache, please refer to [Apache Module mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html).
 
