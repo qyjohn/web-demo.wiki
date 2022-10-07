@@ -540,7 +540,7 @@ $ cd amazon-kinesis-agent
 $ sudo ./setup --install
 ~~~~
 
-Create a folder to store the checkpoint for Kinesis Agent:
+Create a folder to store the checkpoint for Kinesis Agent (read [this](https://github.com/awslabs/amazon-kinesis-agent/issues/39) to understand why we need this):
 
 ~~~~
 $ sudo mkdir -p /opt/aws-kinesis-agent/run
