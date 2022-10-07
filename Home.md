@@ -540,6 +540,13 @@ $ cd amazon-kinesis-agent
 $ sudo ./setup --install
 ~~~~
 
+Create a folder to store the checkpoint for Kinesis Agent:
+
+~~~~
+$ sudo mkdir -p /opt/aws-kinesis-agent/run
+$ sudo chmod ugo+rwx /opt/aws-kinesis-agent/run
+~~~~
+
 After the agent is installed, the configuration file can be found in /etc/aws-kinesis/agent.json. Edit the configuration file to send your Apache access log to the web-access-log stream. (Let's not worry about the error log in this tutorial.)
 
 ~~~~
@@ -547,6 +554,7 @@ After the agent is installed, the configuration file can be found in /etc/aws-ki
   "cloudwatch.emitMetrics": true,
   "kinesis.endpoint": "kinesis.us-east-1.amazonaws.com",
   "firehose.endpoint": "",
+  "checkpointFile": "/opt/aws-kinesis-agent/run/checkpoints",
   
   "flows": [
     {
