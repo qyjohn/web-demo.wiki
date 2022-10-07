@@ -589,7 +589,7 @@ If you are tired of manually refreshing your web browser, you can use the Apache
 $ ab -n 100000 -c 2 http://<dns-endpoint-of-your-load-balancer>/web-demo/index.php
 ~~~~
 
-Now go to the Kinesis Analytics console to create a Kinesis Analytics Application, with the web-access-log data stream as the source. Click on the "Discover scheme" to automatically discover the scheme in the data. While Kinesis Analytics is discovering your schema, it is important that you have data going into the Kinesis stream (by either manually refreshing your web-demo page, or using **ab** to generate traffic to your web-demo), otherwise Kinesis Analytics won't be able to see any data. After Kinesis Analytics discovers the schema, save the schema and continue. In the SQL Editor, copy and paste the following sample SQL statements. Then click on the "Save and run SQL" button to start your application.
+Now go to the Kinesis Analytics console to create a Kinesis Analytics Application (SQL Applications), with the web-access-log data stream as the source. Click on the "Discover scheme" to automatically discover the scheme in the data. While Kinesis Analytics is discovering your schema, it is important that you have data going into the Kinesis stream (by either manually refreshing your web-demo page, or using **ab** to generate traffic to your web-demo), otherwise Kinesis Analytics won't be able to see any data. After Kinesis Analytics discovers the schema, save the schema and continue. In the SQL Editor, copy and paste the following sample SQL statements. Then click on the "Save and run SQL" button to start your application.
 
 ~~~~
 -- Create a destination stream
