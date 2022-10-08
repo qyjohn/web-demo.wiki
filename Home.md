@@ -219,7 +219,7 @@ On the web server, install the php-memcached module:
 $ sudo apt-get install php-memcached
 ~~~~
 
-Edit /etc/php/x.x/apache2/php.ini to use "memcached" as the session handler. You need to make the following modifications:
+Edit /etc/php/x.x/apache2/php.ini (here **x.x** is the version of your PHP, don't just copy and paste) to use "memcached" as the session handler. You need to make the following modifications:
 
 ~~~~
 session.save_handler = memcached
