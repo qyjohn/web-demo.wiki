@@ -203,7 +203,15 @@ $ cd /var/www/html/web-demo
 $ mysql -h [endpoint-of-rds-instance] -u username -p web_demo < web_demo.sql
 ~~~~
 
-Now, modify config.php with the new database server hostname, username, password, and database name.
+Now, modify **config.php** with the new database server hostname, username, password, and database name. Test in your browser and make sure that the web application is working. Do not proceed to the next step if it does not work. Below are the general trouble shooting steps:
+
+(1) Check access.log to see if the request hits the server.
+
+(2) Check error.log to see if there are any errors or warning.
+
+(3) Are you able to reach the RDS instance from EC2? How do you confirm that? 
+
+(4) If you are not able to reach RDS from EC2, what might be the problem?
 
 **STEP 4 - Create an ElastiCache Memcached Cluster**
 
