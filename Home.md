@@ -627,6 +627,8 @@ From multiple EC2 instances, use the Apache Benchmark tool (ab) to generate some
 $ ab -n 100000 -c 2 http://<dns-endpoint-of-your-load-balancer>/web-demo/index.php
 ~~~~
 
+Look at the IP addresses in the report, are they the real IP address of the requestor? If not, how do you get the real IP address of the requestor?
+
 **(8) Others**
 
 In this tutorial, we build a scalable web application using various AWS services including EC2, RDS, S3, ELB, CloudWatch, AutoScaling, IAM, and ElastiCache. It demonstrates how easy it is to build a scalable web application that can scale reasonably well using the various AWS building blocks. It should be noted that the code being used in this tutorial is for demo only, and can not be used in a production system.
