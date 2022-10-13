@@ -426,18 +426,18 @@ echo $images_html;
 Also pay attention to this code when doing image uploads. We deleted the cache after the user uploads an images. This way, when the next request comes in, we will fetch the latest records from the database, and put them into the cache again.
 
 ~~~~
-		if ($enable_cache)
-		{
-			// Delete the cached record, the user will query the database to get an updated version
-			if ($cache_type == "memcached")
-			{
-				$cache->delete($cache_key);
-			}
-			else if ($cache_type == "redis")
-			{
-				$cache->del($cache_key);
-			}
-		}
+if ($enable_cache)
+{
+    // Delete the cached record, the user will query the database to get an updated version
+    if ($cache_type == "memcached")
+    {
+        $cache->delete($cache_key);
+    }
+    else if ($cache_type == "redis")
+    {
+        $cache->del($cache_key);
+    }
+}
 ~~~~
 
 **(6) LEVEL 5**
