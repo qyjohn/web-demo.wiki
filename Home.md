@@ -142,14 +142,14 @@ Terminate the previous EC2 instance because we no longer need it. Launch a new E
 $ sudo apt-get update
 $ sudo apt-get install nfs-common
 $ sudo mkdir /efs 
-$ sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 <dns-name-of-your-efs-file-system>:/ /efs
+$ sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 dns-name-of-your-efs-file-system:/ /efs
 $ sudo chown -R ubuntu:ubuntu /efs
 ~~~~
 
 Then we add the mounting stuff into /etc/fstab to add the following line, so that you do not need to manually mount the EFS file system when the operating system is rebooted.
 
 ~~~~
-<dns-endpoint-of-your-efs-file-system>:/  /efs    nfs    auto,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2    0       0
+dns-name-of-your-efs-file-system:/  /efs    nfs    auto,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2    0       0
 ~~~~
 
 You can verify the above-mentioned configuration is working using the following commands (run them several times):
@@ -189,7 +189,7 @@ Launch an RDS instance running MySQL. The RDS instance needs to be in the same V
 Use the MySQL client to connect to the RDS instance. You specify a password when you create the RDS instance. If you do not specify a username when creating the RDS MySQL instance, then the default username is **admin**. Again, in the CREATE USER step, you need to create your own username and password, instead of directly using what is provided in this tutorial. 
 
 ~~~~
-$ mysql -h [endpoint-of-rds-instance] -u admin -p
+$ mysql -h dns-name-of-rds-instance -u admin -p
 mysql> CREATE DATABASE web_demo;
 mysql> CREATE USER 'user.name'@'%' IDENTIFIED BY 'pass.word';
 mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'user.name'@'%';
@@ -200,7 +200,7 @@ Then, use the following command to import the demo data in web_demo.sql to the w
 
 ~~~~
 $ cd /var/www/html/web-demo
-$ mysql -h [endpoint-of-rds-instance] -u username -p web_demo < web_demo.sql
+$ mysql -h dns-name-of-rds-instance -u username -p web_demo < web_demo.sql
 ~~~~
 
 Now, modify **config.php** with the new database server hostname, username, password, and database name. Test in your browser and make sure that the web application is working. Do not proceed to the next step if it does not work. Below are the general trouble shooting steps:
@@ -215,9 +215,9 @@ Now, modify **config.php** with the new database server hostname, username, pass
 
 **STEP 4 - Create an ElastiCache Memcached Cluster**
 
-We use the ElastiCache service for session sharing between multiple web servers. In PHP, you can use either the php-memcached, php-memcache, or php-redis module to handle sessions. In this step, you only need to practice one of the following three options.
+We use the ElastiCache service for session sharing between multiple web servers. Amazon ElastiCache offers both Memcached clusters and Redis clusters. In PHP, the library for Memcached cluster is **php-memcached**, the library for Redis cluster is **php-redis** module to handle sessions. In this step, you only need to practice one of the following three options.
 
-**(Option 1) Using php-memcached**
+**(Option 1) Using Memcached Cluster**
 
 In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single **micro/small/medium** node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
@@ -231,7 +231,7 @@ Edit /etc/php/x.x/apache2/php.ini (here **x.x** is the version of your PHP, don'
 
 ~~~~
 session.save_handler = memcached
-session.save_path = "[configuration-endpoint-to-the-elasticache-cluster]:11211"
+session.save_path = "configuration-endpoint-to-the-elasticache-cluster:11211"
 ~~~~
 
 Then you need to restart Apache the web server to make the new configuration effective.
@@ -240,65 +240,7 @@ Then you need to restart Apache the web server to make the new configuration eff
 $ sudo service apache2 restart
 ~~~~
 
-**(Optpion 2) Using php-memcache**
-
-In the ElastiCache console, launch an ElastiCache cluster with Memcached (just 1 single node is enough) and obtain the endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
-
-On the web server, install the php-memcache module:
-
-~~~~
-$ sudo apt-get install php-memcache
-~~~~
-
-Edit /etc/php/x.x/apache2/php.ini to use "memcache" as the session handler. You need to make the following modifications:
-
-~~~~
-session.save_handler = memcache
-session.save_path = "tcp://elasticache-node1:11211,tcp://elasticache-node2:11211,tcp://elasticache-node3:11211"
-~~~~
-
-Edit /etc/php/x.x/mods-available/memcache.ini, add the following two lines to support session redundancy. Please note that the value of memcache.session_redundancy equals to the number of cache nodes plus 1 (because of a [bug](https://bugs.php.net/bug.php?id=58585) in PHP). 
-
-~~~~
-memcache.allow_failover=1
-memcache.session_redundancy=4
-~~~~
-
-Then you need to restart Apache the web server to make the new configuration effective.
-
-~~~~
-$ sudo service apache2 restart
-~~~~
-
-The above-mentioned approach worked out of the box in PHP 7.0. It should be noted that starting from PHP 7.1 the session handler in php-memcache return false or null if the session doesn't exists. In this case, the php-memcache module would fail to read session data, with the following error message in /var/log/apache2/error.log:
-
-~~~~
-[Tue Jun 25 23:52:25.747169 2019] [php7:warn] [pid 15042] [client 54.240.193.1:48133] PHP Warning:  session_start(): Failed to read session data: memcache (path: tcp://elasticache-node1:11211,tcp://elasticache-node2:11211,tcp://elasticache-node3:11211) in /efs/web-demo/index.php on line 10, referer: http://13.236.179.144/web-demo/index.php
-~~~~
-
-This is a bug in the php-memcache module and needs to be fixed in the upstream. However, you can create a class which extended SessionHandler to solve the problem in index.php.
-
-Add the following code to index.php before calling session_start():
-
-~~~~
-class MyMemcachedSessionHandler extends SessionHandler {
-    public function read($id)
-    {
-        $data = parent::read($id);
-        if(empty($data)) {
-            return '';
-        } else {
-            return $data;
-        }
-    } 
-}
-$myMemcachedSessionHandler = new MyMemcachedSessionHandler();
-session_set_save_handler($myMemcachedSessionHandler);
-~~~~
-
-This solution was tested on Ubuntu 18.04 with PHP 7.2.
-
-**(Option 3) Using php-redis**
+**(Option 2) Using Redis Cluster**
 
 In the ElastiCache console, launch an ElastiCache cluster with Redis with the "Cluster Mode enabled" option and obtain the configuration endpoint information. The ElastiCache cluster needs to be in the same VPC as your EC2 instances. Please make sure that the security group being used on the ElastiCache cluster allows inbound connection from your EC2 instance. 
 
@@ -312,7 +254,7 @@ On the web server, configure php.ini to use Redis for session sharing. Edit /etc
 
 ~~~~
 session.save_handler = rediscluster
-session.save_path = "seed[]=[configuration-endpoint-of-the-elasticache-redis-cluster:6379]"
+session.save_path = "seed[]=configuration-endpoint-of-the-elasticache-redis-cluster:6379"
 ~~~~
 
 Then you need to restart Apache the web server to make the new configuration effective.
