@@ -252,7 +252,7 @@ If you have not yet installed the php-redis module, you need to install it to ma
 $ sudo apt-get install php-redis
 ~~~~
 
-On the web server, configure php.ini to use Redis for session sharing. Edit /etc/php/7.x/apache2/php.ini. Make the following modifications:
+On the web server, configure php.ini to use Redis for session sharing. Edit /etc/php/x.x/apache2/php.ini. Make the following modifications:
 
 ~~~~
 session.save_handler = rediscluster
@@ -288,6 +288,7 @@ From one of the EC2 instance, edit config.php and make some minor changes. It do
 Update config.php with the desired configuration for S3.
 
 ~~~~
+$storage_option = "s3";	// hd or s3
 $s3_region  = "us-east-2";
 $s3_bucket  = "bucket_name";
 $s3_prefix  = "uploads";
