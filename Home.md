@@ -215,7 +215,9 @@ Now, modify **config.php** with the new database server hostname, username, pass
 
 **STEP 4 - Create an ElastiCache Memcached Cluster**
 
-We use the ElastiCache service for session sharing between multiple web servers. Amazon ElastiCache offers both Memcached clusters and Redis clusters. In PHP, the library for Memcached cluster is **php-memcached**, the library for Redis cluster is **php-redis** module to handle sessions. In this step, you only need to practice one of the following three options.
+We use the ElastiCache service for session sharing between multiple web servers. Amazon ElastiCache offers both Memcached clusters and Redis clusters. In PHP, the library for Memcached cluster is **php-memcached**, the library for Redis cluster is **php-redis** module to handle sessions. 
+
+In this step, you only need to practice one of the following two options.
 
 **(Option 1) Using Memcached Cluster**
 
