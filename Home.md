@@ -400,14 +400,15 @@ The following code is responsible of handling this cache logic:
 // Get the most recent N images
 if ($enable_cache)
 {
-	// Attempt to get the cached records for the front page
+	error_log("Cache enabled, try to obtain the cached version.");
+	// Attemp to get the cached records for the front page
 	$images_html = $cache->get($cache_key);
 	if (!$images_html)
 	{
 		// If there is no such cached record, get it from the database
 		$images = retrieve_recent_uploads($db, 10, $storage_option);
 		// Convert the records into HTML
-		$images_html = db_rows_2_html($images, $storage_option, $hd_folder, $s3_bucket, $s3_baseurl);
+		$images_html = db_rows_2_html($images, $storage_option, $hd_folder, $s3_client, $s3_bucket, $enable_cf, $cf_baseurl);
 		// Then put the HTML into cache
 		$cache->set($cache_key, $images_html);
 	}
@@ -416,7 +417,7 @@ else
 {
 	// This statement get the last 10 records from the database
 	$images = retrieve_recent_uploads($db, 10, $storage_option);
-	$images_html = db_rows_2_html($images, $storage_option, $hd_folder, $s3_bucket, $s3_baseurl);
+	$images_html = db_rows_2_html($images, $storage_option, $hd_folder, $s3_client, $s3_bucket, $enable_cf, $cf_baseurl);
 }
 // Display the images
 echo $images_html;
