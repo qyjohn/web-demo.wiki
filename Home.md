@@ -269,9 +269,9 @@ $ sudo service apache2 restart
 
 Now, create an AMI from the EC2 instance and launch a new EC2 instance with the AMI.
 
-**STEP 6 - Create an ELB**
+**STEP 6 - Create an ALB**
 
-Create an Application Load Balancer (ALB) and register the two EC2 instances to the ALB target group. Since we do have Apache running on both web servers, you might want to use HTTP as the ping protocol with 80 as the ping port and “/” as the ping path for the health check parameter for your ELB.
+In the EC2 Console, create a target group (protocol: HTTP, port: 80) and register the two EC2 instances to the target group. Since we have Apache running on both web servers, you can use HTTP as the health check protocol and “/” as the health check path. Create an internet-facing Application Load Balancer (ALB) and forward traffic to HTTP:80 to the target group. 
 
 **STEP 7 - Testing**
 
