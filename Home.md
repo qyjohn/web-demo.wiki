@@ -285,13 +285,12 @@ Using a shared file system is probably OK for web applications with reasonably l
 
 From one of the EC2 instance, edit config.php and make some minor changes. It does not matter from which EC2 instance you make the changes, because the source files are stored on EFS. The changes will be reflected on both EC2 instances. 
 
-In the following configuration, **$s3_bucket** is the name of the S3 bucket for share storage, and **$s3_baseurl** is the URL pointing to the S3 endpoint in the region hosting your S3 bucket. You can find the S3 endpoint from [AWS Service Endpoints](http://docs.aws.amazon.com/general/latest/gr/rande.html). you can also identify this end point in the S3 Console by viewing the properties of an S3 object in the S3 bucket.
+Update config.php with the desired configuration for S3.
 
 ~~~~
 $s3_region  = "us-east-2";
 $s3_bucket  = "bucket_name";
 $s3_prefix  = "uploads";
-$s3_baseurl = "https://bucket_name.s3-region-name.amazonaws.com/";
 ~~~~
 
 In order for this new setting to work, we need to attach an IAM Role to both EC2 instances. In the IAM Console, create an EC2 Role in the IAM Console, which allows full access to S3 (IAM Console -> Role -> Create Role -> AWS Service -> EC2 -> EC2 -> Amazon S3 Full Access). In the EC2 Console, attach the newly created role to both EC2 instances one by one (Instance -> Actions -> Instance Settings -> Attach/Replace IAM Role).
