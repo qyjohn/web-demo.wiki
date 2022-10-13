@@ -213,7 +213,7 @@ Now, modify **config.php** with the new database server hostname, username, pass
 
 (4) If you are not able to reach RDS from EC2, what might be the problem?
 
-**STEP 4 - Create an ElastiCache Memcached Cluster**
+**STEP 4 - Create an ElastiCache Cluster**
 
 We use the ElastiCache service for session sharing between multiple web servers. Amazon ElastiCache offers both Memcached clusters and Redis clusters. In PHP, the library for Memcached cluster is **php-memcached**, the library for Redis cluster is **php-redis** module to handle sessions. 
 
