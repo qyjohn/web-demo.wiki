@@ -275,7 +275,17 @@ In the EC2 Console, create a target group (protocol: HTTP, port: 80) and registe
 
 **STEP 7 - Testing**
 
-In your browser, browser to http://elb-endpoint/web-demo/index.php. As you can see, our demo seems to be working on multiple servers. This is so easy!
+In your browser, browser to http://elb-endpoint/web-demo/index.php. You should be able to login and upload photos. While doing this, you should be able to see the IP address of both EC2 instances without being asked to login again. You should also see the session id remains the same. This proves that session sharing is working, and your demo works on multiple servers.
+
+If things does not work as expected, check the following:
+
+(1) Can your browser reach your ALB?
+
+(2) Do you have any healthy nodes in the target group? If not why?
+
+(3) Can the ALB nodes reach your EC2 instances?
+
+(4) Are there any errors in the error.log (on both EC2 instances)?
 
 **(3) LEVEL 2**
 
