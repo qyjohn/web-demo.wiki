@@ -275,7 +275,7 @@ In the EC2 Console, create a target group (protocol: HTTP, port: 80) and registe
 
 **STEP 7 - Testing**
 
-In your browser, browser to http://elb-endpoint/web-demo/index.php. You should be able to login and upload photos. While doing this, you should be able to see the IP address of both EC2 instances without being asked to login again. You should also see the session id remains the same. This proves that session sharing is working, and your demo works on multiple servers.
+In your browser, browser to http://elb-endpoint/web-demo/index.php. You should be able to login and upload photos. While doing this, you should be able to see the IP address of both EC2 instances without being asked to login again. You should also see the session id remains the same regardless of the changes in the IP address. This proves that session sharing is working, and your demo works on multiple servers.
 
 If things does not work as expected, check the following:
 
