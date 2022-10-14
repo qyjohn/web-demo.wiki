@@ -582,7 +582,7 @@ From multiple EC2 instances, use the Apache Benchmark tool (ab) to generate some
 $ ab -n 100000 -c 2 http://<dns-endpoint-of-your-load-balancer>/web-demo/index.php
 ~~~~
 
-Look at the IP addresses in the report, are they the real IP address of the requestor? (If you are running **ab** from an EC2 instance, the IP with the most traffic should be the IP address of your EC2 instance.) If not, how do you get the real IP address of the requestor? I have some hints for you [here](https://aws.amazon.com/premiumsupport/knowledge-center/elb-capture-client-ip-addresses/).
+In the **Output** tab of your SQL application (under your SQL code), look at the IP addresses identified by the SQL application, are they the real IP address of the requestor? (If you are running **ab** from an EC2 instance, the IP address with the most traffic should be the IP address of your EC2 instance.) If not, how do you get the real IP address of the requestor? I have some hints for you [here](https://aws.amazon.com/premiumsupport/knowledge-center/elb-capture-client-ip-addresses/).
 
 **(8) Others**
 
