@@ -473,9 +473,11 @@ Reload the web page in your browser to observe the behavior. Are you able to use
 
 In this level, we will look into how we can perform real-time log analysis for your web application. This is achieve using the Kinesis data stream and Kinesis Analytics application. 
 
-First of all, we need to create a Kinesis data stream (using the Kinesis web console) in the us-east-1 region. Here we assume that the name of the Kinesis data stream is **web-access-log** and 1 shard is sufficient for our demo.
+First of all, SSH into your EC2 instance and read the Apache access log to understand what information are kept in the logs.
 
-SSH into your EC2 instance, configure your Apache to log in JSON format. This will make it easier for Kinesis Analytics to work with your logs. Edit /etc/apache2/apache2.conf, find the area with LogFormat, and add the following new log format to it. For more information on custom log format for Apache, please refer to [Apache Module mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html).
+Now we need to create a Kinesis data stream (using the Kinesis web console) in the us-east-1 region. Here we assume that the name of the Kinesis data stream is **web-access-log** and 1 shard is sufficient for our demo.
+
+Now configure Apache to log in JSON format. This will make it easier for Kinesis Analytics to work with your logs. Edit **/etc/apache2/apache2.conf**, find the area with LogFormat, and add the following new log format to it. For more information on custom log format for Apache, please refer to [Apache Module mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html).
 
 ~~~~
 LogFormat "{ \"request_time\":\"%t\", \"client_ip\":\"%a\", \"client_hostname\":\"%V\", \"server_ip\":\"%A\", \"request\":\"%U\", \"http_method\":\"%m\", \"status\":\"%>s\", \"size\":\"%B\", \"userAgent\":\"%{User-agent}i\", \"referer\":\"%{Referer}i\" }" kinesis
@@ -492,6 +494,8 @@ Restart Apache to allow the new configuration to take effect:
 ~~~~
 $ sudo service apache2 restart
 ~~~~
+
+Read the Apache access log again to see the changes introduced by the above-mentioned commands.
 
 Then, install and configure the Kinesis Agent:
 
