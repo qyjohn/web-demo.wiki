@@ -313,7 +313,6 @@ If you can't get this to work, check into the following:
 * Check your S3 bucket to see if the pictures are uploaded. 
 * Check **/var/log/apache2/error.log** if the pictures failed to be uploaded.
 * Check the URL of the S3 object in the S3 console. Compare it with the image URL (right click on the web page and select "View Page Source").
-* Check line 191/192 in index.php and line 21/22/23 in config.php to see if they are generating the image URL correctly. You might need to make some slight adjustments to these lines.
 
 The reason we use IAM Role in this tutorial is that with IAM Role you do not need to supply your AWS Access Key and Secret Key in your code. Rather, Your code will assume the role assigned to the EC2 instance, and access the AWS resources that your EC2 instance is allowed to access. Today many people and organizations host their source code on github.com or some other public repositories. By using IAM roles you no longer hard code your AWS credentials in your application, thus eliminating the possibility of leaking your AWS credentials to the public.
 
