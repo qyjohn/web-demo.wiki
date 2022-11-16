@@ -267,7 +267,13 @@ $ sudo service apache2 restart
 
 **STEP 5 - Create an AMI**
 
-Now, create an AMI from the EC2 instance and launch a new EC2 instance with the AMI.
+Now, create an AMI from the EC2 instance and launch a new EC2 instance with the AMI. SSH into the new EC2 instance to verify if EFS is automatically mounted.
+
+~~~~
+$ mount
+~~~~
+
+If EFS is not automatically mounted when the new EC2 instance is launched, Apache will not see your web-demo code. To deal with the situation, you will need the [EFS mount helper](https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html). After installing and configuring the EFS mount helper, create a new AMI and launch a new EC2 instance.
 
 **STEP 6 - Create an ALB**
 
@@ -602,3 +608,5 @@ You are encouraged to explore the following topics:
 (4) How to make this demo application more secure?
 
 (5) Use Kinesis Firehose to delivery your logs to S3, Elastic Search, or Splunk for further analysis, search, etc.
+
+At the end of this tutorial, please make sure that you terminate all AWS resources you launched.
