@@ -1,4 +1,4 @@
-This is an entry level tutorial for engineers who wish to build a scalable web application but do not know how to get started. The demo application takes advantage of the various services offered by AWS such as Elastic Computer Cloud (EC2), Elastic Load Balancer (ELB), Relational Database Service (RDS), ElastiCache, Simple Storage Service (S3), Identity and Access Management (IAM), as well as CloudWatch and AutoScaling. By using AWS we are making things easier so that an engineer with a little experience with Linux can easily finish this tutorial in a couple of hours. If you are building a scalable web application on your own infrastructure or on another public cloud, the theory should be the same but the actual implementation might be somewhat different.
+This is an entry level tutorial for engineers who wish to build a scalable web application but do not know how to get started. The demo application takes advantage of the various services offered by AWS such as Elastic Computer Cloud (EC2), Application Load Balancer (ALB), Relational Database Service (RDS), ElastiCache, Simple Storage Service (S3), Identity and Access Management (IAM), as well as CloudWatch and AutoScaling. By using AWS we are making things easier so that an engineer with a little experience with Linux can easily finish this tutorial in a couple of hours. If you are building a scalable web application on your own infrastructure or on another public cloud, the theory should be the same but the actual implementation might be somewhat different.
 
 Please note that  the code provided here is for demo only and is not intended for production usage.
 
@@ -281,7 +281,7 @@ In the EC2 Console, create a target group (protocol: HTTP, port: 80) and registe
 
 **STEP 7 - Testing**
 
-In your browser, browser to http://elb-endpoint/web-demo/index.php. You should be able to login and upload photos. While doing this, you should be able to see the IP address of both EC2 instances without being asked to login again. You should also see the session id remains the same regardless of the changes in the IP address. This proves that session sharing is working, and your demo works on multiple servers.
+In your browser, browser to http://alb-endpoint/web-demo/index.php. You should be able to login and upload photos. While doing this, you should be able to see the IP address of both EC2 instances without being asked to login again. You should also see the session id remains the same regardless of the changes in the IP address. This proves that session sharing is working, and your demo works on multiple servers.
 
 If things does not work as expected, check the following:
 
@@ -346,9 +346,9 @@ With AWS, you can use AutoScaling to scale your server fleet in a dynamic fashio
 
 (1) In your EC2 Console, create a launch template using the AMI and the IAM Role that we created in LEVEL 2.
 
-(2) Create an AutoScaling group using the launch template we created in step (1), make sure that the AutoScaling group receives traffic from your ALB target group. Also, change the health check type from EC2 to ELB. (This way, when the ELB determines that an instance is unhealthy, the AutoScaling group will terminate it.) You don’t need to specify any scaling policy at this point.
+(2) Create an AutoScaling group using the launch template we created in step. Make sure that the AutoScaling group receives traffic from your ALB target group. You don’t need to specify any scaling policy at this point.
 
-(3) Click on your ELB and create a new CloudWatch Alarm when the average latency (response time) is greater than 1000 ms for at least 1 minutes.
+(3) Create a new CloudWatch Alarm when the average latency (response time) is greater than 1000 ms for at least 1 minutes.
 
 (4) Click on your AutoScaling group, and create a new scaling policy, using the CloudWatch Alarm you just created. The auto scaling action can be “add 1 instance and then wait 300 seconds”. This way, if the average latency of your web application exceeds 1 second, AutoScaling will add one more instance to your fleet.
 
@@ -595,7 +595,7 @@ Think of this simple Kinesis Analytics application as an entry level intrusion d
 
 **(8) Others**
 
-In this tutorial, we build a scalable web application using various AWS services including EC2, RDS, S3, ELB, CloudWatch, AutoScaling, IAM, and ElastiCache. It demonstrates how easy it is to build a scalable web application that can scale reasonably well using the various AWS building blocks. It should be noted that the code being used in this tutorial is for demo only, and can not be used in a production system.
+In this tutorial, we build a scalable web application using various AWS services including EC2, RDS, S3, ALB, CloudWatch, AutoScaling, IAM, and ElastiCache. It demonstrates how easy it is to build a scalable web application that can scale reasonably well using the various AWS building blocks. It should be noted that the code being used in this tutorial is for demo only, and can not be used in a production system.
 
 You are encouraged to explore the following topics:
 
