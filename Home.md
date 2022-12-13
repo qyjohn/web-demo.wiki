@@ -120,6 +120,12 @@ $db_username = "user.name";
 $db_password = "pass.word";
 ~~~~
 
+If you are new to Linux, **nano** is a nice text editor to get started with. The following command opens config.php in the current working directory for editing. You can use CTRL+o to save your edits, and CTRL+x to exit the editor.
+
+~~~~
+$ nano config.php
+~~~~
+
 In your browser, browse to http://public-ip-address-of-your-ec2-instance/web-demo/index.php. You should see that our application is now working. You can login with your name, then upload some photos for testing. (You might have noticed that this demo application does not ask you for a password. This is because we would like to make things as simple as possible. Handling user password is a very complicate issue, which is beyond the scope of this entry level tutorial.) 
 
 If you get a blank page, check the Apache2 logs */var/log/apache2/access.log* and */var/log/apache2/error.log*. If your HTTP request hits Apache2, there will be a record in the access log. If Apache2 was unable to handle the request, there will be something in the error log.
