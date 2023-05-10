@@ -352,7 +352,7 @@ That is, when a user request index.php, PHP will sleep for $latency seconds. As 
 
 With AWS, you can use AutoScaling to scale your server fleet in a dynamic fashion, according to the workload of the fleet. In this tutorial, we use average latency (response time) as a trigger for scaling actions. You can achieve this following these steps:
 
-(1) In your EC2 Console, create a launch template using the AMI and the IAM Role that we created in LEVEL 2.
+(1) In your EC2 Console, create a launch template using the AMI and the IAM Role we created in LEVEL 1.
 
 (2) Create an AutoScaling group using the launch template we created in step. Make sure that the AutoScaling group receives traffic from your ALB target group. You don’t need to specify any scaling policy at this point.
 
